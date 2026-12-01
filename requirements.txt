@@ -19,7 +19,7 @@ certifi==2026.11.20
     #   httpcore
     #   httpx
     #   requests
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
     # via requests
 click==8.5.1
     # via
@@ -38,7 +38,7 @@ hpack==4.2.0
     # via h2
 httpcore==1.0.9
     # via httpx
-httpx==0.28.1
+httpx==0.29.0
     # via -r requirements.in
 hypercorn==0.18.0
     # via
@@ -73,7 +73,7 @@ numpy==2.5.5
     # via
     #   pandas
     #   scipy
-pandas==3.1.1
+pandas==3.1.2
     # via -r requirements.in
 priority==2.0.0
     # via hypercorn
