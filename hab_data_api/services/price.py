@@ -280,7 +280,7 @@ class AlternativePriceService(PriceService):
                 (
                     datetime.date(2027, 1, 1),
                     datetime.date(2028, 1, 1),
-                ): PriceCalculationWaseWind2027(self.app)
+                ): PriceCalculationWaseWindFullDynamic2027(self.app)
             },
         }
 
@@ -615,7 +615,7 @@ class PriceCalculationWaseWindFullDynamic2026(AbstractDynamicPriceCalculation):
         return 0
 
 
-class PriceCalculationWaseWind2027(AbstractDynamicPriceCalculation):
+class PriceCalculationWaseWindVariable2027(AbstractDynamicPriceCalculation):
     def get_consumption_rate1_price(self, timestamp):
         return (0.0583 * self.get_monthly_belpex(timestamp) * 10 + 9.22) / 100
 
@@ -660,6 +660,42 @@ class PriceCalculationWaseWindFixedDynamic2027(AbstractDynamicPriceCalculation):
 
     def get_injection_rate1_price(self, timestamp):
         return (0.05 * self.get_belpex(timestamp) * 10 + 2) / 100
+
+    def get_injection_rate2_price(self, timestamp):
+        return self.get_injection_rate1_price(timestamp)
+
+    def get_subscription_price(self):
+        return 65
+
+    def get_distribution_price_per_kW_peak(self):
+        return 55.6810744 * 1.06
+
+    def get_distribution_price_per_kWh(self):
+        distributie = 0.0279333 * 1.06
+        openbare_dienst = 0.0276716 * 1.06
+        toeslagen = 0.001108 * 1.06
+        certificaten = (1.13 + 0.33) / 100
+        accijnzen = 0.04876
+
+        return distributie + openbare_dienst + toeslagen + certificaten + accijnzen
+
+    def get_distribution_price_fixed(self):
+        databeheer = 18.48 * 1.06
+        return databeheer / 12.0
+
+    def get_eneryfund_price(self):
+        return 0
+
+
+class PriceCalculationWaseWindFullDynamic2027(AbstractDynamicPriceCalculation):
+    def get_consumption_rate1_price(self, timestamp):
+        return (0.106 * self.get_belpex(timestamp) * 10 + 0.69) / 100
+
+    def get_consumption_rate2_price(self, timestamp):
+        return self.get_consumption_rate1_price(timestamp)
+
+    def get_injection_rate1_price(self, timestamp):
+        return (0.1 * self.get_belpex(timestamp) * 10 - 1.5) / 100
 
     def get_injection_rate2_price(self, timestamp):
         return self.get_injection_rate1_price(timestamp)
