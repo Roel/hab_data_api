@@ -112,6 +112,8 @@ async def startup():
     app.clients = Clients(app)
     app.services = Services(app)
 
+    await app.services.belpex.update_grid_prices()
+
     app.register_blueprint(status, url_prefix='/status')
     app.register_blueprint(api, url_prefix='/api')
     app.register_blueprint(grafana, url_prefix='/grafana')

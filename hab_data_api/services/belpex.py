@@ -43,4 +43,4 @@ class BelpexService:
 
     def __scheduled_jobs(self):
         self.app.scheduler.add_job(
-            self.update_grid_prices, 'cron', hour='12-23', minute='47')
+            self.update_grid_prices, 'cron', minute='47')
